@@ -20,16 +20,16 @@ function NotFoundComponent() {
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
         <h1 className="text-7xl font-bold text-foreground">404</h1>
-        <h2 className="mt-4 text-xl font-semibold text-foreground">Page not found</h2>
+        <h2 className="mt-4 text-xl font-semibold text-foreground">Página não encontrada</h2>
         <p className="mt-2 text-sm text-muted-foreground">
-          The page you're looking for doesn't exist or has been moved.
+          A página que você procura não existe ou foi movida.
         </p>
         <div className="mt-6">
           <Link
             to="/"
             className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
           >
-            Go home
+            Voltar ao início
           </Link>
         </div>
       </div>
@@ -48,10 +48,10 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
         <h1 className="text-xl font-semibold tracking-tight text-foreground">
-          This page didn't load
+          Não foi possível carregar a página
         </h1>
         <p className="mt-2 text-sm text-muted-foreground">
-          Something went wrong on our end. You can try refreshing or head back home.
+          Tente atualizar a página ou volte ao início.
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-2">
           <button
@@ -61,13 +61,13 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
             }}
             className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
           >
-            Try again
+            Tentar novamente
           </button>
           <a
             href="/"
             className="inline-flex items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent"
           >
-            Go home
+            Voltar ao início
           </a>
         </div>
       </div>
@@ -79,11 +79,11 @@ const getSiteOrigin = createServerFn({ method: "GET" }).handler(
   () => getRequestUrl({ xForwardedHost: true, xForwardedProto: true }).origin,
 );
 
-const siteName = "J & M Móveis Planejados";
-const title = siteName + " | Navegantes, SC";
+const siteName = "Marquardt Marcenaria e Restaurações";
+const title = siteName + " | Jaraguá do Sul, SC";
 const description =
-  "Há 15 anos transformando espaços com móveis sob medida em Navegantes, SC. Conheça os projetos da J & M e solicite um orçamento.";
-const socialImageAlt = "J & M Móveis Planejados e cozinha com cristaleira iluminada";
+  "Móveis sob medida, reparos e restauração em Jaraguá do Sul, SC. Conheça os trabalhos da Marquardt e converse pelo WhatsApp: (47) 99915-0764.";
+const socialImageAlt = "Marquardt Marcenaria e Restaurações — móveis sob medida em Jaraguá do Sul";
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   loader: () => getSiteOrigin(),
@@ -100,6 +100,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         { property: "og:title", content: title },
         { property: "og:description", content: description },
         { property: "og:type", content: "website" },
+        ...(loaderData ? [{ property: "og:url", content: loaderData }] : []),
         { property: "og:image", content: socialImage },
         { property: "og:image:type", content: "image/jpeg" },
         { property: "og:image:width", content: "1200" },
@@ -122,6 +123,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           rel: "stylesheet",
           href: "https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap",
         },
+        ...(loaderData ? [{ rel: "canonical", href: loaderData }] : []),
         { rel: "icon", href: "/favicon.ico", sizes: "any" },
         { rel: "icon", href: "/favicon-16x16.png", sizes: "16x16", type: "image/png" },
         { rel: "icon", href: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
@@ -156,6 +158,65 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "LocalBusiness",
+            name: "Marquardt Marcenaria e Restaurações",
+            description:
+              "Marcenaria sob medida, reparos e restauração de móveis em Jaraguá do Sul, SC.",
+            telephone: "+5547999150764",
+            address: {
+              "@type": "PostalAddress",
+              streetAddress: "R. Elisabeth Steilein Rabock, 39",
+              addressLocality: "Jaraguá do Sul",
+              addressRegion: "SC",
+              postalCode: "89260-220",
+              addressCountry: "BR",
+            },
+            openingHoursSpecification: [
+              {
+                "@type": "OpeningHoursSpecification",
+                dayOfWeek: "Monday",
+                opens: "08:00",
+                closes: "12:00",
+              },
+              {
+                "@type": "OpeningHoursSpecification",
+                dayOfWeek: "Monday",
+                opens: "13:30",
+                closes: "18:00",
+              },
+              {
+                "@type": "OpeningHoursSpecification",
+                dayOfWeek: ["Tuesday", "Wednesday", "Thursday"],
+                opens: "08:00",
+                closes: "12:00",
+              },
+              {
+                "@type": "OpeningHoursSpecification",
+                dayOfWeek: ["Tuesday", "Wednesday", "Thursday"],
+                opens: "13:00",
+                closes: "18:00",
+              },
+              {
+                "@type": "OpeningHoursSpecification",
+                dayOfWeek: "Friday",
+                opens: "08:00",
+                closes: "18:00",
+              },
+              {
+                "@type": "OpeningHoursSpecification",
+                dayOfWeek: ["Saturday", "Sunday"],
+                opens: "00:00",
+                closes: "00:00",
+              },
+            ],
+          }).replace(/</g, "\\u003c"),
+        }}
+      />
       <Outlet />
     </QueryClientProvider>
   );

@@ -1,11 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { FaWhatsapp, FaInstagram } from "react-icons/fa";
-import { Star } from "lucide-react";
+import { FaWhatsapp } from "react-icons/fa";
+import { Star, MapPin } from "lucide-react";
 import { SiteHeader } from "@/components/site/header";
 import { Hero } from "@/components/site/hero";
 import { Reveal, RevealImage } from "@/components/site/reveal";
 import ImageGallery, { type EditorialGalleryImage } from "@/components/ui/image-gallery";
-import { photos, whatsapp, instagramUrl, phoneLabel, phoneNumber } from "@/lib/jem";
+import { photos, whatsapp, mapsUrl, phoneLabel, phoneNumber, openingHours } from "@/lib/marquardt";
 
 export const Route = createFileRoute("/")({
   component: Index,
@@ -13,53 +13,73 @@ export const Route = createFileRoute("/")({
 
 const desktopProjectImages: readonly EditorialGalleryImage[] = [
   {
-    src: photos.cozinhaCristaleira,
-    alt: "Cozinha com cristaleira iluminada e península",
+    src: photos.cozinhaPlanejada,
+    alt: "Cozinha branca e amadeirada com ilha e bancadas pretas",
     objectPosition: "32% 60%",
   },
   {
-    src: photos.closetMadeira,
-    alt: "Closet amadeirado com cabideiros, prateleiras e gavetas",
+    src: photos.cristaleira,
+    alt: "Cristaleira de madeira com duas portas de vidro e prateleiras",
     objectPosition: "50% 50%",
-    maxExpandedAspectRatio: 937 / 1678,
+    maxExpandedAspectRatio: 497 / 861,
   },
   {
-    src: photos.salaRipado,
-    alt: "Sala de estar integrada com teto e painel ripados",
+    src: photos.painelRipado,
+    alt: "Painel ripado de madeira com portas integradas e iluminação no teto",
     objectPosition: "60% 53%",
-    maxExpandedAspectRatio: 943 / 1668,
+    maxExpandedAspectRatio: 1388 / 635,
   },
   {
-    src: photos.dormitorio,
-    alt: "Dormitório com armário espelhado e nichos iluminados",
+    src: photos.estanteMemorias,
+    alt: "Estante branca com nichos, livros e porta-retratos",
     objectPosition: "41% 45%",
   },
   {
-    src: photos.painelClaro,
-    alt: "Painel de TV claro com nichos iluminados e rack suspenso",
+    src: photos.painelSuspenso,
+    alt: "Painel de TV amadeirado com rack suspenso e gavetas claras",
     objectPosition: "65% 50%",
   },
   {
-    src: photos.jantarIntegrado,
-    alt: "Sala de jantar com banco estofado integrada à cozinha",
+    src: photos.mesaJantar,
+    alt: "Mesa de jantar com tampo de vidro e cadeiras de madeira estofadas",
     objectPosition: "55% 60%",
   },
 ];
 
 const etapas = [
-  { n: "01", t: "Conversa e briefing", d: "Entender ambiente, uso, medidas e referências." },
-  { n: "02", t: "Planejamento", d: "Definir a disposição e os acabamentos dos móveis." },
-  { n: "03", t: "Fabricação sob medida", d: "O projeto segue para fabricação sob medida." },
-  { n: "04", t: "Montagem", d: "Execução e instalação no ambiente." },
+  {
+    n: "01",
+    t: "Conversa e avaliação",
+    d: "Conte o que precisa e envie fotos do móvel ou medidas do ambiente.",
+  },
+  { n: "02", t: "Planejamento", d: "Conversamos sobre o serviço, os materiais e os acabamentos." },
+  {
+    n: "03",
+    t: "Marcenaria e restauração",
+    d: "Fabricação sob medida, reparo ou restauração conforme o serviço combinado.",
+  },
+  {
+    n: "04",
+    t: "Entrega e montagem",
+    d: "Finalização do trabalho e combinação da entrega ou montagem.",
+  },
 ];
 
 const avaliacoes = [
   {
-    texto: "Atendimento muito bom, e cumpriram o prazo de entrega :)",
-    autor: "Tatiane Ferreira Anacleto",
+    texto:
+      "Excelente experiência! Precisei de um reparo e fui atendida com muita agilidade, atenção e profissionalismo.",
+    autor: "Priscilla Trierweiler",
   },
-  { texto: "Top ,melhor local preço justo", autor: "Gleydson Cassiano" },
-  { texto: "Excelente . Super indico ..", autor: "Maria Lopes" },
+  {
+    texto: "Ótimo atendimento e o serviço. O reparo no meu móvel ficou muito bom!",
+    autor: "Johny Klein",
+  },
+  {
+    texto:
+      "Um trabalho de excelência, Ótimo serviço atendimento em vários horários super recomendo",
+    autor: "Caçador Bicudo.",
+  },
 ];
 
 function Index() {
@@ -74,8 +94,8 @@ function Index() {
           <div className="mx-auto w-full max-w-[1440px] px-5 md:px-10">
             <div className="grid gap-12 md:grid-cols-12 md:gap-16">
               <RevealImage
-                src={photos.integrado}
-                alt="Sala de jantar com adega e cristaleira planejadas"
+                src={photos.mesaJantar}
+                alt="Mesa de jantar com cadeiras estofadas e orquídeas amarelas"
                 className="md:col-span-7 aspect-[4/5] md:aspect-[4/3]"
                 position="60% 50%"
                 eager
@@ -83,15 +103,16 @@ function Index() {
               <div className="md:col-span-5 md:pt-6">
                 <Reveal>
                   <h2 className="display-lg text-foreground">
-                    Há 15 anos
+                    Feito para o seu espaço.
                     <br />
-                    transformando espaços.
+                    Cuidado em cada móvel.
                   </h2>
                 </Reveal>
                 <Reveal delay={0.1}>
                   <p className="mt-8 max-w-[46ch] leading-relaxed text-muted-foreground">
-                    A J &amp; M Móveis Planejados cria móveis sob medida em Navegantes, SC. Cada
-                    projeto parte das medidas do ambiente e das necessidades de quem vai usá-lo.
+                    A Marquardt trabalha com móveis sob medida, reparos e restauração em Jaraguá do
+                    Sul, SC. Da cozinha ao móvel antigo, cada trabalho começa por entender o que
+                    você precisa.
                   </p>
                 </Reveal>
               </div>
@@ -99,9 +120,9 @@ function Index() {
 
             <div className="mt-20 grid border-t border-border md:mt-28 md:grid-cols-3">
               {[
-                { v: "15 anos", l: "No mercado" },
-                { v: "5,0 / 5", l: "5 avaliações no Google" },
-                { v: "Navegantes", l: "Santa Catarina" },
+                { v: "Sob medida", l: "Marcenaria e restauração" },
+                { v: "4,8 / 5", l: "12 avaliações no Google" },
+                { v: "Jaraguá do Sul", l: "Santa Catarina" },
               ].map((item, i) => (
                 <Reveal
                   key={item.v}
@@ -126,7 +147,7 @@ function Index() {
               <h2 className="display-lg mt-6 text-foreground">
                 Projetos
                 <br />
-                que saíram do papel.
+                para viver e conservar.
               </h2>
             </Reveal>
 
@@ -135,8 +156,8 @@ function Index() {
             <div className="mt-14 grid gap-4 md:mt-24 md:hidden md:grid-cols-12 md:gap-6">
               <figure className="md:col-span-8">
                 <RevealImage
-                  src={photos.cozinhaCristaleira}
-                  alt="Cozinha com cristaleira iluminada e península"
+                  src={photos.cozinhaPlanejada}
+                  alt="Cozinha branca e amadeirada com ilha e bancadas pretas"
                   className="aspect-[4/5] md:aspect-[16/10]"
                   position="50% 62%"
                 />
@@ -144,17 +165,19 @@ function Index() {
               </figure>
               <figure className="md:col-span-4 md:pt-16">
                 <RevealImage
-                  src={photos.closetMadeira}
-                  alt="Closet amadeirado com cabideiros, prateleiras e gavetas"
+                  src={photos.cristaleira}
+                  alt="Cristaleira de madeira com duas portas de vidro e prateleiras"
                   className="aspect-[3/4]"
                   position="50% 32%"
                 />
-                <figcaption className="label-tech mt-3 text-muted-foreground">Closet</figcaption>
+                <figcaption className="label-tech mt-3 text-muted-foreground">
+                  Cristaleira
+                </figcaption>
               </figure>
               <figure className="md:col-span-7">
                 <RevealImage
-                  src={photos.salaRipado}
-                  alt="Sala de estar integrada com teto e painel ripados"
+                  src={photos.painelRipado}
+                  alt="Painel ripado de madeira com portas integradas e iluminação no teto"
                   className="aspect-[4/5] md:aspect-[16/10]"
                   position="45% 58%"
                 />
@@ -162,19 +185,17 @@ function Index() {
               </figure>
               <figure className="md:col-span-5 md:pt-20">
                 <RevealImage
-                  src={photos.dormitorio}
-                  alt="Dormitório com armário espelhado e nichos iluminados"
+                  src={photos.estanteMemorias}
+                  alt="Estante branca com nichos, livros e porta-retratos"
                   className="aspect-[4/5]"
                   position="52% 45%"
                 />
-                <figcaption className="label-tech mt-3 text-muted-foreground">
-                  Dormitório
-                </figcaption>
+                <figcaption className="label-tech mt-3 text-muted-foreground">Estante</figcaption>
               </figure>
               <figure className="md:col-span-4 md:col-start-2">
                 <RevealImage
-                  src={photos.painelClaro}
-                  alt="Painel de TV claro com nichos iluminados e rack suspenso"
+                  src={photos.painelSuspenso}
+                  alt="Painel de TV amadeirado com rack suspenso e gavetas claras"
                   className="aspect-[4/5]"
                   position="42% 50%"
                 />
@@ -182,26 +203,28 @@ function Index() {
               </figure>
               <figure className="md:col-span-5 md:pt-12">
                 <RevealImage
-                  src={photos.cozinhaEspelhada}
-                  alt="Cozinha com armários espelhados e eletrodomésticos embutidos"
+                  src={photos.banheiroRustico}
+                  alt="Banheiro com espelho iluminado e gabinete rústico de madeira"
                   className="aspect-[4/3]"
                   position="60% 50%"
                 />
-                <figcaption className="label-tech mt-3 text-muted-foreground">Cozinha</figcaption>
+                <figcaption className="label-tech mt-3 text-muted-foreground">Banheiro</figcaption>
               </figure>
               <figure className="md:col-span-7">
                 <RevealImage
-                  src={photos.cozinhaCompacta}
-                  alt="Cozinha compacta com móveis claros e nichos iluminados"
+                  src={photos.painelQuarto}
+                  alt="Painel de TV e rack amadeirados com gavetas claras no quarto"
                   className="aspect-[4/5] md:aspect-[16/10]"
                   position="55% 62%"
                 />
-                <figcaption className="label-tech mt-3 text-muted-foreground">Cozinha</figcaption>
+                <figcaption className="label-tech mt-3 text-muted-foreground">
+                  Painel de TV
+                </figcaption>
               </figure>
               <figure className="md:col-span-5 md:pt-16">
                 <RevealImage
-                  src={photos.jantarIntegrado}
-                  alt="Sala de jantar com banco estofado integrada à cozinha"
+                  src={photos.mesaJantar}
+                  alt="Mesa de jantar com tampo de vidro e cadeiras de madeira estofadas"
                   className="aspect-[4/5] md:aspect-[4/3]"
                   position="55% 60%"
                 />
@@ -244,8 +267,8 @@ function Index() {
               </Reveal>
             </div>
             <RevealImage
-              src={photos.bancadaPreta}
-              alt="Cozinha em L com bancada preta e iluminação sob os armários"
+              src={photos.gabineteBanheiro}
+              alt="Gabinete de banheiro amadeirado com gavetas e bancada de pedra"
               className="md:col-span-7 aspect-[4/5] md:aspect-[3/2]"
               position="55% 55%"
             />
@@ -254,17 +277,17 @@ function Index() {
           <div className="mx-auto mt-12 grid w-full max-w-[1440px] gap-4 px-5 md:mt-20 md:grid-cols-12 md:gap-6 md:px-10">
             <figure className="md:col-span-4 md:col-start-3">
               <RevealImage
-                src={photos.cantinhoCafe}
-                alt="Cantinho do café com nicho em arco e portas de vidro canelado"
+                src={photos.espelhoMadeira}
+                alt="Espelho com moldura de madeira, prateleira e quatro pontos de luz"
                 className="aspect-[4/3]"
                 position="50% 42%"
               />
-              <figcaption className="label-tech mt-3 text-warmgray">Cantinho do café</figcaption>
+              <figcaption className="label-tech mt-3 text-warmgray">Espelho em madeira</figcaption>
             </figure>
             <figure className="md:col-span-3 md:col-start-8 md:pt-16">
               <RevealImage
-                src={photos.painelEscuro}
-                alt="Painel de TV ripado com iluminação embutida e rack suspenso"
+                src={photos.painelComPlanta}
+                alt="Painel de TV de madeira com rack, portas claras e planta ao lado"
                 className="aspect-[3/4]"
                 position="50% 50%"
               />
@@ -278,7 +301,7 @@ function Index() {
           <div className="mx-auto w-full max-w-[1440px] px-5 md:px-10">
             <Reveal>
               <h2 className="display-lg text-foreground">
-                Do briefing
+                Da primeira conversa
                 <br />à instalação.
               </h2>
             </Reveal>
@@ -324,8 +347,8 @@ function Index() {
         <section className="w-full bg-softwhite py-20 md:py-32">
           <div className="mx-auto grid w-full max-w-[1440px] gap-12 px-5 md:grid-cols-12 md:items-center md:gap-16 md:px-10">
             <RevealImage
-              src={photos.cozinhaLinear}
-              alt="Cozinha linear com nicho amadeirado e bancada preta"
+              src={photos.cozinhaPlanejada}
+              alt="Cozinha planejada com armários brancos, nichos de madeira e bancada preta"
               className="md:col-span-7 aspect-[4/3]"
               position="45% 50%"
             />
@@ -333,15 +356,15 @@ function Index() {
               <Reveal>
                 <p className="label-tech text-muted-foreground">Ambientes planejados</p>
                 <h2 className="display-md mt-6 text-foreground">
-                  Do quarto à cozinha.
+                  Da cozinha ao banheiro.
                   <br />
                   Cada espaço tem sua medida.
                 </h2>
               </Reveal>
               <Reveal delay={0.1}>
                 <p className="mt-8 max-w-[44ch] leading-relaxed text-muted-foreground">
-                  Planejamos cozinhas, salas, quartos e closets de acordo com o espaço e a rotina da
-                  sua casa.
+                  Cozinhas, painéis de TV, estantes e gabinetes feitos para a rotina da casa. Também
+                  cuidamos do reparo e da restauração dos móveis que você quer conservar.
                 </p>
                 <a
                   href={whatsapp.ambientes}
@@ -364,28 +387,29 @@ function Index() {
               <div className="md:col-span-5 md:pt-10">
                 <Reveal>
                   <h2 className="display-lg text-foreground">
-                    Sobre a J &amp; M
+                    Sobre a Marquardt
                     <br />
-                    Móveis Planejados.
+                    Marcenaria e restaurações.
                   </h2>
                 </Reveal>
                 <Reveal delay={0.1}>
                   <p className="mt-8 max-w-[46ch] leading-relaxed text-muted-foreground">
-                    A J &amp; M é uma empresa de empreendedoras de Navegantes, SC. Há 15 anos,
-                    transforma espaços com móveis planejados para o dia a dia de cada cliente.
+                    Na Barra do Rio Cerro, em Jaraguá do Sul, a Marquardt reúne marcenaria sob
+                    medida e restauração de móveis. Um projeto novo, um reparo ou uma peça antiga: o
+                    cuidado começa na conversa.
                   </p>
                 </Reveal>
                 <Reveal delay={0.16}>
                   <p className="label-tech mt-10 text-muted-foreground">
                     <span className="block">Empresa de empreendedoras.</span>
                     <span className="block">Móveis sob medida.</span>
-                    <span className="block">Navegantes, SC.</span>
+                    <span className="block">Jaraguá do Sul, SC.</span>
                   </p>
                 </Reveal>
               </div>
               <RevealImage
-                src={photos.quartoMadeira}
-                alt="Quarto com armários amadeirados em torno da cama"
+                src={photos.balcaoRustico}
+                alt="Balcão de madeira em L com painéis verticais e prateleiras ao fundo"
                 className="md:col-span-7 aspect-[4/5] md:aspect-[4/3]"
                 position="50% 30%"
               />
@@ -393,7 +417,7 @@ function Index() {
 
             <Reveal className="mt-20 border-t border-border pt-12 md:mt-28">
               <p className="display-md max-w-[24ch] text-warmbrown">
-                Criando móveis que contam história.
+                Novos projetos. Móveis com história.
               </p>
             </Reveal>
           </div>
@@ -413,7 +437,7 @@ function Index() {
               <Reveal delay={0.1} className="md:col-span-5">
                 <div className="flex items-baseline gap-4">
                   <p className="font-editorial text-[clamp(2.2rem,3.4vw,3.2rem)] text-foreground">
-                    5,0 / 5
+                    4,8 / 5
                   </p>
                   <span className="flex gap-1 text-taupe" aria-hidden="true">
                     {Array.from({ length: 5 }).map((_, i) => (
@@ -421,7 +445,7 @@ function Index() {
                     ))}
                   </span>
                 </div>
-                <p className="label-tech mt-3 text-muted-foreground">5 avaliações no Google</p>
+                <p className="label-tech mt-3 text-muted-foreground">12 avaliações no Google</p>
               </Reveal>
             </div>
 
@@ -442,24 +466,32 @@ function Index() {
           </div>
         </section>
 
-        {/* FACHADA */}
+        {/* LOCALIZAÇÃO */}
         <section className="w-full border-t border-border bg-offwhite py-20 md:py-28">
           <div className="mx-auto grid w-full max-w-[1440px] gap-10 px-5 md:grid-cols-12 md:items-end md:gap-16 md:px-10">
             <RevealImage
-              src={photos.fachada}
-              alt="Fachada da J & M Móveis Planejados em Navegantes, SC"
+              src={photos.balcaoEscritorio}
+              alt="Balcão de atendimento com gavetas e armários claros em escritório"
               className="md:col-span-8 aspect-[4/3] md:aspect-[16/9]"
-              imgClassName="md:origin-left md:scale-[1.2]"
-              position="left center"
+              imgClassName="md:origin-left"
+              position="50% 50%"
             />
             <Reveal delay={0.1} className="md:col-span-4">
-              <p className="label-tech text-muted-foreground">Onde fica a J &amp; M</p>
+              <p className="label-tech text-muted-foreground">Encontre a Marquardt</p>
               <address className="mt-6 not-italic leading-relaxed text-foreground">
-                R. João Hercílio da Luz, 216
+                R. Elisabeth Steilein Rabock, 39
                 <br />
-                São Pedro
+                Barra do Rio Cerro
                 <br />
-                Navegantes, SC · 88370-025
+                Jaraguá do Sul, SC · 89260-220
+                <a
+                  href={mapsUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="mt-6 inline-block underline underline-offset-4"
+                >
+                  Ver no Google Maps
+                </a>
               </address>
             </Reveal>
           </div>
@@ -477,7 +509,7 @@ function Index() {
             </Reveal>
             <Reveal delay={0.1}>
               <p className="mt-10 max-w-[42ch] leading-relaxed text-warmgray">
-                Conte para a J &amp; M o que você está planejando.
+                Conte para a Marquardt sobre seu projeto, reparo ou restauração.
               </p>
               <a
                 href={whatsapp.geral}
@@ -497,21 +529,28 @@ function Index() {
       <footer className="w-full bg-offwhite py-16 md:py-20">
         <div className="mx-auto grid w-full max-w-[1440px] gap-12 px-5 md:grid-cols-12 md:px-10">
           <div className="md:col-span-4">
-            <p className="font-editorial text-2xl text-foreground">J &amp; M</p>
-            <p className="label-tech mt-2 text-muted-foreground">Móveis Planejados</p>
+            <img
+              src="/imagens/logo-marquardt.webp"
+              alt="Marquardt"
+              width={280}
+              height={78}
+              loading="lazy"
+              className="mb-4 h-auto w-[250px] max-w-full"
+            />
+            <p className="label-tech mt-2 text-muted-foreground">Marcenaria e restaurações</p>
           </div>
           <address className="not-italic md:col-span-3">
             <p className="leading-relaxed text-muted-foreground">
-              R. João Hercílio da Luz, 216
+              R. Elisabeth Steilein Rabock, 39
               <br />
-              São Pedro
+              Barra do Rio Cerro
               <br />
-              Navegantes, SC · 88370-025
+              Jaraguá do Sul, SC · 89260-220
             </p>
           </address>
           <div className="md:col-span-2">
             <p className="leading-relaxed text-muted-foreground">
-              Aberto 24 horas
+              Atendimento
               <br />
               <a href={`tel:${phoneNumber}`} className="hover:text-foreground">
                 {phoneLabel}
@@ -519,21 +558,32 @@ function Index() {
             </p>
           </div>
           <div className="md:col-span-3">
+            <dl
+              className="mb-8 space-y-3 text-sm leading-relaxed text-muted-foreground"
+              aria-label="Horários de atendimento"
+            >
+              {openingHours.map(({ label, hours }) => (
+                <div key={label}>
+                  <dt className="font-medium text-foreground">{label}</dt>
+                  <dd>{hours}</dd>
+                </div>
+              ))}
+            </dl>
             <div className="flex items-center gap-5">
               <a
-                href={instagramUrl}
+                href={mapsUrl}
                 target="_blank"
                 rel="noreferrer"
-                aria-label="Instagram da J &amp; M"
+                aria-label="Localização da Marquardt no Google Maps"
                 className="text-foreground transition-colors hover:text-taupe"
               >
-                <FaInstagram className="size-5" />
+                <MapPin className="size-5" />
               </a>
               <a
                 href={whatsapp.geral}
                 target="_blank"
                 rel="noreferrer"
-                aria-label="WhatsApp da J &amp; M"
+                aria-label="WhatsApp da Marquardt"
                 className="text-foreground transition-colors hover:text-taupe"
               >
                 <FaWhatsapp className="size-5" />
@@ -551,7 +601,7 @@ function Index() {
         </div>
         <div className="mx-auto mt-14 w-full max-w-[1440px] border-t border-border px-5 pt-6 md:px-10">
           <p className="label-tech text-muted-foreground">
-            J &amp; M Móveis Planejados, Navegantes, SC
+            Marquardt Marcenaria e Restaurações, Jaraguá do Sul, SC
           </p>
         </div>
       </footer>

@@ -1,18 +1,18 @@
 import { useRef } from "react";
 import { motion } from "framer-motion";
 import { ImageTrail } from "@/components/ui/image-trail";
-import { photos, whatsapp } from "@/lib/jem";
+import { photos, whatsapp } from "@/lib/marquardt";
 
 const trailImages: { src: string; width: number; ratio: string; position: string; alt: string }[] =
   [
-    { src: photos.cozinhaPortal, width: 250, ratio: "4 / 3", position: "60% 50%", alt: "" },
-    { src: photos.cozinhaCurva, width: 260, ratio: "4 / 3", position: "50% 60%", alt: "" },
-    { src: photos.closetEscuro, width: 196, ratio: "3 / 4", position: "60% 50%", alt: "" },
-    { src: photos.cozinhaCinza, width: 182, ratio: "3 / 4", position: "50% 35%", alt: "" },
-    { src: photos.salaRipado, width: 244, ratio: "5 / 4", position: "45% 55%", alt: "" },
-    { src: photos.painelGrafite, width: 184, ratio: "3 / 4", position: "55% 45%", alt: "" },
-    { src: photos.cozinhaVidro, width: 236, ratio: "4 / 3", position: "55% 55%", alt: "" },
-    { src: photos.painelEscuro, width: 220, ratio: "5 / 4", position: "55% 55%", alt: "" },
+    { src: photos.painelRipado, width: 250, ratio: "4 / 3", position: "60% 50%", alt: "" },
+    { src: photos.cozinhaPlanejada, width: 260, ratio: "4 / 3", position: "50% 60%", alt: "" },
+    { src: photos.estanteMemorias, width: 196, ratio: "3 / 4", position: "60% 50%", alt: "" },
+    { src: photos.espelhoIluminado, width: 182, ratio: "3 / 4", position: "50% 35%", alt: "" },
+    { src: photos.painelComPlanta, width: 244, ratio: "5 / 4", position: "45% 55%", alt: "" },
+    { src: photos.painelSala, width: 184, ratio: "3 / 4", position: "55% 45%", alt: "" },
+    { src: photos.banheiroRustico, width: 236, ratio: "4 / 3", position: "55% 55%", alt: "" },
+    { src: photos.painelQuarto, width: 220, ratio: "5 / 4", position: "55% 55%", alt: "" },
   ];
 
 export function Hero() {
@@ -50,7 +50,7 @@ export function Hero() {
           transition={{ duration: 0.8 }}
         >
           Móveis sob medida
-          <span className="mt-1 block">Navegantes, SC</span>
+          <span className="mt-1 block">Jaraguá do Sul, SC</span>
         </motion.p>
 
         <motion.h1
@@ -61,13 +61,13 @@ export function Hero() {
         >
           <span
             className="block font-editorial leading-[0.86] tracking-[-0.02em]"
-            style={{ fontSize: "clamp(3.6rem, 11vw, 11rem)" }}
+            style={{ fontSize: "clamp(3.4rem, 11vw, 11rem)" }}
           >
-            J &amp; M
+            Marquardt
           </span>
           <span className="label-tech mt-6 block text-muted-foreground md:mt-10">
-            <span className="block">Seu sonho,</span>
-            <span className="block">nosso projeto.</span>
+            <span className="block">Marcenaria e</span>
+            <span className="block">restaurações.</span>
           </span>
         </motion.h1>
 
@@ -78,7 +78,8 @@ export function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.15 }}
           >
-            Há 15 anos transformando espaços com móveis sob medida em Navegantes, SC.
+            Móveis sob medida, reparos e restauração para dar forma ao novo e cuidar do que tem
+            história.
           </motion.p>
           <motion.a
             href={whatsapp.geral}
@@ -96,17 +97,17 @@ export function Hero() {
         {/* Mobile: composição editorial estática no lugar do trail */}
         <div className="mt-12 grid grid-cols-5 gap-3 md:hidden">
           <motion.img
-            src={photos.cozinhaBalcao}
-            alt="Cozinha sob medida com balcão e iluminação embutida"
+            src={photos.cozinhaPlanejada}
+            alt="Cozinha branca e amadeirada com ilha e bancada preta"
             className="col-span-3 aspect-[4/5] w-full max-w-full object-cover"
-            style={{ objectPosition: "72% 50%" }}
+            style={{ objectPosition: "48% 50%" }}
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.2 }}
           />
           <motion.img
-            src={photos.closetMadeira}
-            alt="Closet amadeirado com prateleiras e gavetas"
+            src={photos.cristaleira}
+            alt="Cristaleira de madeira com portas de vidro"
             className="col-span-2 mt-10 aspect-[3/4] w-full max-w-full object-cover"
             style={{ objectPosition: "55% 55%" }}
             initial={{ opacity: 0, y: 18 }}
